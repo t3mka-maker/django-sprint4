@@ -22,5 +22,18 @@
       </div>
     </main>
     {% include "includes/footer.html" %}
+    <script>
+      const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const timezoneCookie = `django_timezone=${userTimezone}`;
+
+      if (userTimezone && !document.cookie.split('; ').includes(timezoneCookie)) {
+        document.cookie = `${timezoneCookie}; Path=/; ` +
+          'Max-Age=31536000; SameSite=Lax';
+
+        if (document.cookie.split('; ').includes(timezoneCookie)) {
+          window.location.reload();
+        }
+      }
+    </script>
   </body>
 </html>
