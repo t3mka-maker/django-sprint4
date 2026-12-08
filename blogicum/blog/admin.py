@@ -17,6 +17,12 @@ class PostAdmin(admin.ModelAdmin):
     )
     list_editable = ('is_published',)
     list_per_page = 10
+    list_filter = ('author',)
+    actions = ('hide_posts',)
+
+    @admin.action(description='Скрыть выбранные')
+    def hide_posts(self, request, queryset):
+        queryset.update(is_published=False)
 
 
 admin.site.register([Category, Comment, Location])
